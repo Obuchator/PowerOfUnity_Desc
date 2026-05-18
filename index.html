@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Сила единства | Программа тренинга по командной работе</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .document-card {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .training-content {
+            padding: 2.2rem 2.2rem 2rem 2.2rem;
+        }
+
+        .training-content h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e4663;
+            line-height: 1.2;
+            border-left: 6px solid #2c7da0;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .training-content .subhead {
+            font-size: 0.95rem;
+            color: #5a7a8c;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid #e2edf2;
+            padding-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: #f8fafc;
+            padding: 1.2rem 1.8rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            border: 1px solid #e2edf2;
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            color: #5d7e8f;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1c5a6e;
+        }
+
+        .goals-box {
+            background: #f0f9ff;
+            border-left: 6px solid #2c7da0;
+            padding: 1rem 1.6rem;
+            border-radius: 20px;
+            margin: 1.4rem 0;
+        }
+
+        .competence-box {
+            background: #f4fbf7;
+            border-left: 6px solid #5f9e6e;
+            padding: 1rem 1.6rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 1.8rem 0 1rem 0;
+            color: #1f5468;
+            display: inline-block;
+            border-bottom: 3px solid #ffb347;
+            padding-bottom: 4px;
+        }
+
+        .program-list {
+            list-style: none;
+            margin: 1rem 0 0.8rem 0;
+        }
+
+        .program-list li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+            font-weight: 500;
+            color: #1b3b48;
+            line-height: 1.4;
+        }
+
+        .program-list li:before {
+            content: "🤝";
+            position: absolute;
+            left: 0;
+            color: #2c7da0;
+            font-size: 1rem;
+        }
+
+        .result-box {
+            background: #e5f5e9;
+            padding: 1.1rem 1.6rem;
+            border-radius: 20px;
+            margin: 1.8rem 0 1.6rem 0;
+            border: 1px solid #c2dfcf;
+            color: #226644;
+            font-weight: 500;
+        }
+
+        .red-download-notice {
+            text-align: center;
+            color: #c0392b;
+            background: #fff3f0;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 0.8rem auto;
+            padding: 0.45rem 1.3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: 1px solid #fadbd2;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-wrapper {
+            text-align: center;
+            margin: 0.8rem 0 1rem 0;
+        }
+
+        .btn-pdf {
+            background: #1f6e6c;
+            border: none;
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 0.85rem 2.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(31, 110, 108, 0.3);
+            border: 1px solid #155856;
+        }
+
+        .btn-pdf:hover {
+            background: #155856;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7c9aa8;
+            border-top: 1px solid #e4edf2;
+            padding-top: 1.3rem;
+            margin-top: 0.8rem;
+        }
+
+        @media (max-width: 680px) {
+            .training-content {
+                padding: 1.2rem;
+            }
+            .info-grid {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .training-content h1 {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .document-card {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+                margin: 0;
+            }
+            .btn-wrapper, .btn-pdf, .red-download-notice, .footer-note .btn-pdf {
+                display: none !important;
+            }
+            .training-content {
+                padding: 0.6in 0.5in;
+            }
+            .info-grid, .goals-box, .competence-box, .result-box {
+                break-inside: avoid;
+            }
+            .program-list li {
+                break-inside: avoid;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 1.6cm;
+            }
+            h1, h2, .section-title {
+                break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="document-card" id="trainingDocument">
+    <div class="training-content">
+        <h1>ПРОГРАММА ТРЕНИНГА<br>«СИЛА ЕДИНСТВА»</h1>
+        <div class="subhead">Эффективная командная работа: доверие, коммуникация, распределение ролей и обязанностей</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Продолжительность</div>
+                <div class="info-value">3 часа</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Формат</div>
+                <div class="info-value">Онлайн</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Целевая аудитория</div>
+                <div class="info-value">Все сотрудники компании</div>
+            </div>
+        </div>
+
+        <div class="goals-box">
+            <strong style="font-size: 1rem; color: #1f6e6c;">🎯 ЦЕЛИ ТРЕНИНГА:</strong><br>
+            <span style="color: #2c5a6b;">Ознакомить участников с основными принципами эффективной командной работы.</span>
+        </div>
+
+        <div class="competence-box">
+            <strong style="color: #3a7b5c;">⚙️ РАЗВИВАЕМЫЕ КОМПЕТЕНЦИИ:</strong><br>
+            <span>Умение работать в команде и разделять роли и обязанности.</span>
+        </div>
+
+        <div>
+            <div class="section-title">Программа тренинга</div>
+            <ul class="program-list">
+                <li>Введение: что такое командное взаимодействие и почему оно важно</li>
+                <li>Основные принципы эффективной работы в команде: доверие, открытость, ответственность</li>
+                <li>Роли и ответственности: как правильно распределять задачи и функции</li>
+                <li>Навыки коммуникации: активное слушание, ясное выражение мыслей, обратная связь</li>
+                <li>Стратегии повышения сотрудничества внутри команды</li>
+            </ul>
+        </div>
+
+        <div class="result-box">
+            🤝 <strong>Ожидаемый результат:</strong> Участники смогут понимать основные принципы эффективной командной работы и роли каждого.
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 1.8rem;">
+            <div class="red-download-notice">📌 Сохраните программу в PDF (формат А4, портретная версия)</div>
+        </div>
+
+        <div class="btn-wrapper">
+            <button class="btn-pdf" id="downloadPdfBtn">📄 СКАЧАТЬ PDF</button>
+        </div>
+
+        <div class="footer-note">
+            * PDF-документ создан по программе тренинга «Сила единства».
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const downloadBtn = document.getElementById('downloadPdfBtn');
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error(`Ошибка загрузки: ${src}`));
+                document.head.appendChild(script);
+            });
+        }
+
+        downloadBtn.addEventListener('click', async function() {
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '⏳ Генерация PDF...';
+            downloadBtn.disabled = true;
+
+            try {
+                if (typeof window.html2canvas === 'undefined') {
+                    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+                }
+                if (typeof window.jspdf === 'undefined') {
+                    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+                }
+
+                const originalElement = document.getElementById('trainingDocument');
+                const pdfClone = originalElement.cloneNode(true);
+
+                const btnWrapperClone = pdfClone.querySelector('.btn-wrapper');
+                if (btnWrapperClone) btnWrapperClone.remove();
+
+                const allButtons = pdfClone.querySelectorAll('.btn-pdf');
+                allButtons.forEach(btn => btn.remove());
+
+                const redundant = pdfClone.querySelectorAll('.no-print');
+                redundant.forEach(el => el.remove());
+
+                pdfClone.style.margin = '0 auto';
+                pdfClone.style.maxWidth = '100%';
+                pdfClone.style.backgroundColor = '#ffffff';
+                pdfClone.style.boxShadow = 'none';
+                pdfClone.style.borderRadius = '0';
+
+                const contentClone = pdfClone.querySelector('.training-content');
+                if (contentClone) {
+                    contentClone.style.padding = '1.4rem 1.8rem';
+                }
+
+                const offscreenDiv = document.createElement('div');
+                offscreenDiv.style.position = 'absolute';
+                offscreenDiv.style.left = '-9999px';
+                offscreenDiv.style.top = '0';
+                offscreenDiv.style.width = '800px';
+                offscreenDiv.style.backgroundColor = '#ffffff';
+                offscreenDiv.appendChild(pdfClone);
+                document.body.appendChild(offscreenDiv);
+
+                await new Promise(resolve => setTimeout(resolve, 100));
+
+                const canvas = await window.html2canvas(pdfClone, {
+                    scale: 2.8,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    useCORS: false,
+                    allowTaint: false
+                });
+
+                document.body.removeChild(offscreenDiv);
+
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = pdfWidth;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                let position = 0;
+                let heightLeft = imgHeight;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                heightLeft -= pdfHeight;
+
+                while (heightLeft > 0) {
+                    position = position - pdfHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                    heightLeft -= pdfHeight;
+                }
+
+                pdf.save('Team_Unity_Training.pdf');
+
+            } catch (error) {
+                console.error('Ошибка создания PDF:', error);
+                alert('Не удалось создать PDF. Попробуйте использовать печать браузера (Ctrl+P) и выберите "Сохранить как PDF".');
+            } finally {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }
+        });
+    })();
+</script>
+</body>
+</html>
